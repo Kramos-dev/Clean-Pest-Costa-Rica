@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://kramos-dev.github.io/Clean-Pest-Costa-Rica/sitemap.xml
