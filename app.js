@@ -4,3 +4,6 @@ const rail=document.querySelector("#services"); for(const [id,dir] of [["prev",-
 const place=new URLSearchParams(location.search).get('ubicacion');if(place)document.querySelector('[name=ubicacion]').value=place;
 // V7: consent-aware analytics integration point; no external analytics loaded.
 document.addEventListener('click',e=>{const a=e.target.closest('a[href*="wa.me/"]');if(a&&Array.isArray(window.dataLayer))window.dataLayer.push({event:'whatsapp_click',page_path:location.pathname});});document.querySelector('#quote')?.addEventListener('submit',()=>{if(Array.isArray(window.dataLayer))window.dataLayer.push({event:'quote_submit',page_path:location.pathname});});
+
+// Preserve a useful visual if an external reference photo is unavailable.
+document.querySelectorAll('img[data-fallback]').forEach(img=>{const fallback=()=>{if(img.dataset.fallback){img.src=img.dataset.fallback;img.alt=img.alt.replace('Fotografía de referencia','Ilustración');delete img.dataset.fallback;}};img.addEventListener('error',fallback,{once:true});if(img.complete&&!img.naturalWidth)fallback();});
