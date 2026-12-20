@@ -2,3 +2,5 @@ const menu=document.querySelector('#menu'),nav=document.querySelector('#nav');me
 
 const rail=document.querySelector("#services"); for(const [id,dir] of [["prev",-1],["next",1]])document.getElementById(id).onclick=()=>rail.scrollBy({left:dir*(rail.firstElementChild.offsetWidth+20),behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth"}); const requested=new URLSearchParams(location.search).get("servicio");if(requested){const select=document.querySelector("select");if([...select.options].some(o=>o.value===requested))select.value=requested;}
 const place=new URLSearchParams(location.search).get('ubicacion');if(place)document.querySelector('[name=ubicacion]').value=place;
+// V7: consent-aware analytics integration point; no external analytics loaded.
+document.addEventListener('click',e=>{const a=e.target.closest('a[href*="wa.me/"]');if(a&&Array.isArray(window.dataLayer))window.dataLayer.push({event:'whatsapp_click',page_path:location.pathname});});document.querySelector('#quote')?.addEventListener('submit',()=>{if(Array.isArray(window.dataLayer))window.dataLayer.push({event:'quote_submit',page_path:location.pathname});});
