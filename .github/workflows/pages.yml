@@ -19,6 +19,8 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - name: Apply shared footer and contact to all pages
+        env:
+          GA4_MEASUREMENT_ID: ${{ vars.GA4_MEASUREMENT_ID }}
         run: python3 scripts/apply-shared.py
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
