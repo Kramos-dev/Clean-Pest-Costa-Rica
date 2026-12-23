@@ -2,8 +2,10 @@ from pathlib import Path
 import re
 count=0
 for p in Path('.').rglob('*.html'):
-    if any(part.startswith('.') for part in p.parts): continue
+    if any(part.startswith('.') for part in p.parts) or p.name=='404.html': continue
     s=p.read_text(encoding='utf-8')
+    if not re.search(r'</body\s*>',s,re.I):
+        s=re.sub(r'</html\s*>', '', s, flags=re.I).rstrip()+'</body></html>'
     if 'site-shared.js' not in s:
         prefix='../'*(len(p.parts)-1)
         s,n=re.subn(r'</body>',lambda m:f'<script src="{prefix}site-shared.js"></script></body>',s,count=1,flags=re.I)
