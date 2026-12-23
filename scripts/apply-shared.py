@@ -47,3 +47,17 @@ for url in sorted(set(pages)):
 ET.ElementTree(tree).write('sitemap.xml',encoding='utf-8',xml_declaration=True)
 Path('analytics-config.js').write_text('window.CLEAN_PEST_GA4_ID='+json.dumps(os.getenv('GA4_MEASUREMENT_ID',''))+';\n',encoding='utf-8')
 print(f'Sitemap generated: {len(set(pages))} URLs; JSON-LD parsed.')
+
+# Add crawlable local navigation and practical answers to existing territory pages.
+for p in sorted(root.rglob('index.html')):
+    rel=p.as_posix()
+    if not rel.startswith(('zonas/','provincias/')): continue
+    s=p.read_text(encoding='utf-8')
+    if 'local-contact-guide' in s: continue
+    h=re.search(r'<h1[^>]*>(.*?)</h1>',s,re.I|re.S)
+    if not h or not re.search(r'</main>',s,re.I): continue
+    title=html.unescape(re.sub('<[^>]+>','',h.group(1))).strip()
+    prefix='../'*(len(p.parts)-1)
+    section=f'<section id="local-contact-guide" aria-label="Información para solicitar servicio"><h2>Cómo solicitar una evaluación de plagas</h2><p>Para consultar {html.escape(title.lower())}, indica el distrito, tipo de inmueble, señales observadas y si existen niños, mascotas o áreas de preparación de alimentos. La disponibilidad y el costo de desplazamiento se confirman antes de reservar.</p><h3>Qué debe incluir la propuesta técnica</h3><p>Identificación de la plaga, alcance del tratamiento, instrucciones de preparación y reingreso, medidas preventivas y condiciones de seguimiento. Solicita confirmar los permisos aplicables y el responsable técnico antes de contratar.</p><p><a href="{prefix}servicios/">Ver tratamientos por plaga</a> · <a href="{prefix}cobertura/">Consultar otras zonas</a> · <a href="{prefix}nosotros/">Conocer la empresa</a> · <a href="{prefix}privacidad.html">Privacidad</a></p></section>'
+    s=re.sub(r'</main>',lambda m:section+m.group(),s,count=1,flags=re.I)
+    p.write_text(s,encoding='utf-8')
